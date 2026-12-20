@@ -1,10 +1,11 @@
 package com.bot.holidaybot.command;
 
+import com.bot.holidaybot.bot.TelegramBot;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.objects.Message;
 
-import java.util.List;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -14,12 +15,10 @@ import java.util.Map;
 @Component
 public class CommandHandler {
     private final Map<String, Command> commands = new HashMap<>();
+    private final TelegramBot bot;
 
-    /**
-     * Конструктор принимает все бины, реализующие Command,
-     * и регистрирует их по имени команды.
-     */
-    public CommandHandler(List<Command> commandList) {
+    public CommandHandler(TelegramBot bot, List<Command> commandList) {
+        this.bot = bot;
         for (Command c : commandList) {
             commands.put(c.getName(), c);
         }
@@ -33,7 +32,9 @@ public class CommandHandler {
         String[] parts = text.split("\\s+");
         Command command = commands.get(parts[0]);
         if (command == null) {
-            return; // неизвестная команда — игнорируем
+            bot.sendMessage(message.getChatId(),
+                    "Неизвестная команда. Напиши /help для списка команд.");
+            return;
         }
         String[] args = new String[parts.length - 1];
         System.arraycopy(parts, 1, args, 0, args.length);
