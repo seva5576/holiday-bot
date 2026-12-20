@@ -1,0 +1,3 @@
+telegram:
+  botName: my_holiday_helper_bot
+  token: ${TOKEN}
