@@ -36,6 +36,11 @@ public class UpcomingCommand implements Command {
                 return;
             }
         }
+        if (limit < 1) {                                              // <-- новое
+            bot.sendMessage(message.getChatId(),
+                    "Число должно быть положительным");
+            return;
+        }
         List<Holiday> list = service.getUpcoming(limit);
         if (list.isEmpty()) {
             bot.sendMessage(message.getChatId(), "Ближайших праздников не найдено");
