@@ -8,13 +8,16 @@ import org.telegram.telegrambots.meta.api.objects.Message;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 
 /**
  * Команда /add — добавить праздник: /add 31.12 Название.
  */
 @Component
 public class AddCommand implements Command {
-    private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    private static final DateTimeFormatter FMT = DateTimeFormatter
+            .ofPattern("dd.MM.uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
 
     private final TelegramBot bot;
     private final HolidayService service;
