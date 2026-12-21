@@ -43,18 +43,20 @@ public class HolidayService {
     }
 
     public List<Holiday> getUpcoming(int limit) {
+        if (limit < 1) {
+            return List.of();
+        }
         LocalDate today = LocalDate.now();
         List<Holiday> result = new ArrayList<>();
         for (Holiday h : holidays) {
-            if (!h.getDate().isBefore(today)) {
-                result.add(h);
+            LocalDate next = h.getDate().withYear(today.getYear());
+            if (next.isBefore(today)) {
+                next = next.plusYears(1);
             }
+            result.add(new Holiday(next, h.getName()));
         }
         result.sort(Comparator.comparing(Holiday::getDate));
-        if (result.size() > limit) {
-            result = result.subList(0, limit);
-        }
-        return result;
+        return result.size() > limit ? new ArrayList<>(result.subList(0, limit)) : result;
     }
 
     public List<Holiday> search(String query) {
