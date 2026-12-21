@@ -70,7 +70,12 @@ public class TelegramBot extends TelegramLongPollingBot {
         try {
             execute(msg);
         } catch (TelegramApiException e) {
-            throw new IllegalStateException("Не удалось отправить сообщение", e);
+            msg.setParseMode(null);          // повторяем без разметки
+            try {
+                execute(msg);
+            } catch (TelegramApiException ex) {
+                throw new IllegalStateException("Не удалось отправить сообщение", ex);
+            }
         }
     }
 
